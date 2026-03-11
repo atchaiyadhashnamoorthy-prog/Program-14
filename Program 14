@@ -1,0 +1,31 @@
+class Solution:
+    def findTwoElement(self, arr):
+        n = len(arr)
+        
+        # Expected sums for numbers 1 to n
+        sum_n = n * (n + 1) // 2
+        sum_n_sq = n * (n + 1) * (2 * n + 1) // 6
+        
+        # Actual sums from the array
+        sum_arr = 0
+        sum_arr_sq = 0
+        for x in arr:
+            sum_arr += x
+            sum_arr_sq += x * x
+            
+        # val1 = R - M
+        val1 = sum_arr - sum_n
+        
+        # val2 = R^2 - M^2 = (R - M)(R + M)
+        val2 = sum_arr_sq - sum_n_sq
+        
+        # val2 / val1 = R + M
+        val2 = val2 // val1
+        
+        # Solving the equations:
+        # R = ((R + M) + (R - M)) / 2
+        # M = (R + M) - R
+        repeating = (val1 + val2) // 2
+        missing = val2 - repeating
+        
+        return [repeating, missing]
